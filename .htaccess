@@ -1,0 +1,11 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(?:\.build|\.local)(?:/|$) - [F,L,NC]
+RewriteBase /wordpress/wordpress1/
+RewriteRule ^robots\.txt$ index.php?robots=1 [L]
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /wordpress/wordpress1/index.php [L]
+</IfModule>
